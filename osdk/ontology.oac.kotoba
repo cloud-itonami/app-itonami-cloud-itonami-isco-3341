@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3341
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.officesupervisioncoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3341")
+  (:iri-base "https://itonami.cloud/ns/office-supervision-coordination#")
+
+  (class :office-supervision-coordination/TaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/taskTitle :office-supervision-coordination/taskStatus :office-supervision-coordination/priorityLevel :office-supervision-coordination/assignedStaffId :office-supervision-coordination/isEscalated])
+    (:invariant "Every pipeline execution must produce at least one AuditLedgerEntry before reaching :commit.")
+    (:meaning "State-graph actor managing the full coordination pipeline from intake through commit or hold."))
+
+  (class :office-supervision-coordination/ShiftBoardEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/staffId :office-supervision-coordination/shiftDate :office-supervision-coordination/shiftStart :office-supervision-coordination/shiftEnd :office-supervision-coordination/isConfirmed :office-supervision-coordination/coverageScore])
+    (:invariant "The advisor must not directly mutate TaskRecord or ShiftBoardEntry; it only produces advisory output.")
+    (:meaning "Advisory node in the actor pipeline that evaluates task records and shift board state before governance."))
+
+  (class :office-supervision-coordination/SupplyClosetItem
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/itemName :office-supervision-coordination/currentStock :office-supervision-coordination/reorderThreshold :office-supervision-coordination/unitCost :office-supervision-coordination/lastRestockedAt :office-supervision-coordination/isLowStock])
+    (:invariant "No GovernorDecision may be recorded with requiresApproval=true and confidenceScore > 0.95 without human review.")
+    (:meaning "Governance gate that approves, rejects, escalates, or holds decisions produced by the actor pipeline."))
+
+  (class :office-supervision-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/decisionType :office-supervision-coordination/governorId :office-supervision-coordination/reasoning :office-supervision-coordination/confidenceScore :office-supervision-coordination/decidedAt :office-supervision-coordination/requiresApproval])
+    (:invariant "AuditLedgerEntry records are append-only; no update action may modify an entry where isImmutable=true.")
+    (:meaning "Persistent store for task records, shift board entries, supply closet items, and audit ledger entries."))
+
+  (class :office-supervision-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/pipelinePhase :office-supervision-coordination/actorId :office-supervision-coordination/eventSummary :office-supervision-coordination/occurredAt :office-supervision-coordination/isImmutable])
+    (:invariant "A physics probe must exit with code 0 to confirm measurement; exit code 2 indicates measurement failure.")
+    (:meaning "Measurement probe that runs physics.edn specifications through kotoba.robotics.process to validate physical-AI bot behavior."))
+
+  (class :office-supervision-coordination/CoordinationStaff
+    (:extends [:kotoba/Resource])
+    (:implements [:office-supervision-coordination/DomainGovernedArtifact])
+    (:primary-key :office-supervision-coordination/entityId)
+    (:required [:office-supervision-coordination/entityId :office-supervision-coordination/staffName :office-supervision-coordination/roleCategory :office-supervision-coordination/isActive :office-supervision-coordination/identityHash :office-supervision-coordination/joinedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A staff member registered in the office supervision practice, tracked for shift scheduling and task assignment."))
+
+  (relation :office-supervision-coordination/taskAssignedToStaff
+    (:from :office-supervision-coordination/TaskRecord)
+    (:to :office-supervision-coordination/CoordinationStaff)
+    (:foreign-key :office-supervision-coordination/entityId))
+
+  (relation :office-supervision-coordination/shiftBoardForStaff
+    (:from :office-supervision-coordination/ShiftBoardEntry)
+    (:to :office-supervision-coordination/CoordinationStaff)
+    (:foreign-key :office-supervision-coordination/entityId))
+
+  (relation :office-supervision-coordination/governorDecisionForTask
+    (:from :office-supervision-coordination/GovernorDecision)
+    (:to :office-supervision-coordination/TaskRecord)
+    (:foreign-key :office-supervision-coordination/entityId))
+
+  (relation :office-supervision-coordination/auditLedgerForGovernor
+    (:from :office-supervision-coordination/AuditLedgerEntry)
+    (:to :office-supervision-coordination/GovernorDecision)
+    (:foreign-key :office-supervision-coordination/entityId))
+
+  (relation :office-supervision-coordination/restockTriggeredByTask
+    (:from :office-supervision-coordination/SupplyClosetItem)
+    (:to :office-supervision-coordination/TaskRecord)
+    (:foreign-key :office-supervision-coordination/entityId))
+
+  (action :office-supervision-coordination/file-task-record
+    (:target :office-supervision-coordination/TaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new task record in the coordination system and routes it through the actor pipeline intake phase."))
+
+  (action :office-supervision-coordination/update-shift-board
+    (:target :office-supervision-coordination/ShiftBoardEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or modifies a shift board entry, recalculating coverage scores for the affected shift slots."))
+
+  (action :office-supervision-coordination/restock-supply-closet
+    (:target :office-supervision-coordination/SupplyClosetItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a restocking action for a supply closet item when stock falls below the reorder threshold."))
+
+  (action :office-supervision-coordination/record-governor-decision
+    (:target :office-supervision-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a governor decision during the :govern phase, including confidence score and approval requirements."))
+
+  (action :office-supervision-coordination/append-audit-entry
+    (:target :office-supervision-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a state transition or pipeline event."))
+
+  (action :office-supervision-coordination/escalate-for-approval
+    (:target :office-supervision-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a governor decision for human-in-the-loop approval, triggering the :request-approval pipeline phase."))
+
+)
