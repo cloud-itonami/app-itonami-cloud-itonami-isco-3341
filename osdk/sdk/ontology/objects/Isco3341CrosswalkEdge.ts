@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TaskRecord } from './TaskRecord.js';
-import type { ShiftBoardEntry } from './ShiftBoardEntry.js';
+import type { Isco3341ConceptNode } from './Isco3341ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoordinationStaff {
+export namespace Isco3341CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityHash'
-    | 'isActive'
-    | 'joinedAt'
-    | 'roleCategory'
-    | 'staffName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftBoardRecords: $SingleLinkAccessor<ShiftBoardEntry>;
-    readonly taskRecords: $SingleLinkAccessor<TaskRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3341ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace CoordinationStaff {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace CoordinationStaff {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityHash'
+     *   display name: 'MappingRelation'
      */
-    readonly identityHash: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleCategory'
+     *   display name: 'TargetConceptCode'
      */
-    readonly roleCategory: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly staffName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CoordinationStaff {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoordinationStaff, CoordinationStaff.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3341CrosswalkEdge, Isco3341CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinationStaff.Props = keyof CoordinationStaff.Props,
-  > = $Osdk.Instance<CoordinationStaff, OPTIONS, K>;
+    K extends keyof Isco3341CrosswalkEdge.Props = keyof Isco3341CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3341CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinationStaff.Props = keyof CoordinationStaff.Props,
+    K extends keyof Isco3341CrosswalkEdge.Props = keyof Isco3341CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoordinationStaff extends $ObjectTypeDefinition {
+export interface Isco3341CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoordinationStaff';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3341CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoordinationStaff.ObjectSet;
-    props: CoordinationStaff.Props;
-    linksType: CoordinationStaff.Links;
-    strictProps: CoordinationStaff.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CoordinationStaff';
-    description: 'A staff member registered in the office supervision practice, tracked for shift scheduling and task assignment.';
-    displayName: 'Coordination Staff';
+    objectSet: Isco3341CrosswalkEdge.ObjectSet;
+    props: Isco3341CrosswalkEdge.Props;
+    linksType: Isco3341CrosswalkEdge.Links;
+    strictProps: Isco3341CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3341CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3341 concepts to external registries.';
+    displayName: 'ISCO-3341 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface CoordinationStaff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftBoardRecords: $ObjectMetadata.Link<ShiftBoardEntry, false>;
-      taskRecords: $ObjectMetadata.Link<TaskRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3341ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface CoordinationStaff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface CoordinationStaff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityHash'
+       *   display name: 'MappingRelation'
        */
-      identityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCategory'
+       *   display name: 'TargetConceptCode'
        */
-      roleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffName'
+       *   display name: 'TargetSchemeCode'
        */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CoordinationStaff extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoordinationStaff';
+    rid: 'ri.Isco3341CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CoordinationStaff = {
+export const Isco3341CrosswalkEdge = {
   type: 'object',
-  apiName: 'CoordinationStaff',
+  apiName: 'Isco3341CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoordinationStaff',
+    rid: 'ri.Isco3341CrosswalkEdge',
   },
-} satisfies CoordinationStaff & { internalDoNotUseMetadata: { rid: string } } as CoordinationStaff;
+} satisfies Isco3341CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3341CrosswalkEdge;

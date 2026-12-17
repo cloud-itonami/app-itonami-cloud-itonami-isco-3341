@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoordinationStaff } from './CoordinationStaff.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { SupplyClosetItem } from './SupplyClosetItem.js';
+import type { Isco3341SchemeEntry } from './Isco3341SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TaskRecord {
+export namespace Isco3341Receipt {
   export type PropertyKeys =
-    | 'assignedStaffId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'priorityLevel'
-    | 'taskStatus'
-    | 'taskTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedTasks: CoordinationStaff.ObjectSet;
-    readonly governorDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly supplyClosetItems: $SingleLinkAccessor<SupplyClosetItem>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3341SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedStaffId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedStaffId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +58,6 @@ export namespace TaskRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,27 +70,39 @@ export namespace TaskRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'ReceiptId'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaskStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taskStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskTitle'
+     *   display name: 'RootCid'
      */
-    readonly taskTitle: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace TaskRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TaskRecord, TaskRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3341Receipt, Isco3341Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaskRecord.Props = keyof TaskRecord.Props,
-  > = $Osdk.Instance<TaskRecord, OPTIONS, K>;
+    K extends keyof Isco3341Receipt.Props = keyof Isco3341Receipt.Props,
+  > = $Osdk.Instance<Isco3341Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaskRecord.Props = keyof TaskRecord.Props,
+    K extends keyof Isco3341Receipt.Props = keyof Isco3341Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TaskRecord extends $ObjectTypeDefinition {
+export interface Isco3341Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TaskRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3341Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TaskRecord.ObjectSet;
-    props: TaskRecord.Props;
-    linksType: TaskRecord.Links;
-    strictProps: TaskRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TaskRecord';
-    description: 'A filed coordination task tracked by the office-supervision actor, representing work items assigned to office staff.';
-    displayName: 'Task Record';
+    objectSet: Isco3341Receipt.ObjectSet;
+    props: Isco3341Receipt.Props;
+    linksType: Isco3341Receipt.Links;
+    strictProps: Isco3341Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3341Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3341.';
+    displayName: 'ISCO-3341 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,24 @@ export interface TaskRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTasks: $ObjectMetadata.Link<CoordinationStaff, true>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      supplyClosetItems: $ObjectMetadata.Link<SupplyClosetItem, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3341SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedStaffId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedStaffId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface TaskRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,27 +205,39 @@ export interface TaskRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'OntologyVerificationState'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'ReceiptId'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      taskStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskTitle'
+       *   display name: 'RootCid'
        */
-      taskTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface TaskRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TaskRecord';
+    rid: 'ri.Isco3341Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TaskRecord = {
+export const Isco3341Receipt = {
   type: 'object',
-  apiName: 'TaskRecord',
+  apiName: 'Isco3341Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TaskRecord',
+    rid: 'ri.Isco3341Receipt',
   },
-} satisfies TaskRecord & { internalDoNotUseMetadata: { rid: string } } as TaskRecord;
+} satisfies Isco3341Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3341Receipt;
